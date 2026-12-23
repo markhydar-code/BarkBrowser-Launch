@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · BarkBrowser for Mac</title>
+<meta name="description" content="What BarkBrowser for Mac and this website collect: no account, no analytics, no servers. What the app keeps, what it deletes on quit, and what the website loads.">
+<link rel="canonical" href="https://markhydar-code.github.io/BarkBrowser-Launch/privacy.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#0E241C);--ink:light-dark(#1b1a14,#F4EBD8);--soft:light-dark(#5c5548,#c9c1ae);--line:light-dark(#e0d3b8,#24503f);--card:light-dark(#F4EBD8,#163428);--tan:#D98A45;--green:#1F4A3A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--green);color:#F4EBD8;padding:18px max(5vw,16px)}
+header a{display:inline-flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:800 20px Archivo,sans-serif}
+header img{width:34px;height:34px;border-radius:8px}
+main{max-width:760px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
+h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5vw,48px);font-weight:800}
+h2{font-size:24px;margin-top:44px}
+p,ul{margin:14px 0 0}li{margin-top:6px}
+.sum{background:var(--card);border-radius:16px;padding:20px 24px;margin-top:24px}
+.sum ul{padding-left:20px}
+.date{color:var(--soft);margin-top:10px}
+a{color:inherit}a:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:20px max(5vw,16px);color:var(--soft);font-size:15px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="assets/icon.png" alt="">BarkBrowser</a></header>
+<main>
+  <h1>Privacy policy</h1>
+  <p class="date">Last updated 22 December 2026 (0.1.26)</p>
+
+  <div class="sum">
+    <strong>In short:</strong>
+    <ul>
+      <li>BarkBrowser has no account, no analytics, no ads and no servers of its own. Nothing about you is sent to us, because there is nowhere to send it.</li>
+      <li>Cookies, history, cache and site data live only in memory and are erased when you quit.</li>
+      <li>The few settings it keeps stay on your Mac. The ones that could show which sites you use are encrypted.</li>
+    </ul>
+  </div>
+
+  <h2>What the app sends over the internet</h2>
+  <p>Pages load straight from the sites you visit, or through your own VPN if you turn it on. Apart from that, BarkBrowser only contacts:</p>
+  <ul>
+    <li><b>BarkBrowser's download site on GitHub</b> (markhydar-code.github.io/BarkBrowser-Download and github.com, from 0.1.4 on), to check for a new version, and to fetch a site list when you use Import Sites. It fetches a small update feed now and then, or when you choose Help → Check for Updates. Nothing about you or your browsing is sent with it, and updates are only installed if they carry our signature and Apple's notarization.</li>
+    <li><b>Filter list hosts</b> (EasyList, EasyPrivacy and any optional lists you choose), to download ad and tracker block lists when it starts.</li>
+    <li><b>The sites in your video picker</b>, to fetch search results, thumbnails and site icons. These requests use the same private, cookie-free session and the same VPN as your tabs. From 0.1.24 they include YouTube, which you can remove.</li>
+    <li><b>YouTube without the VPN</b> (from 0.1.24), only if you turn this on in Settings → VPN &amp; Network. It is off by default. While it is on, YouTube and YouTube TV see your real IP address and your network can see that you use them; every other site stays on the VPN.</li>
+    <li><b>Your search engine</b>, for searches you make, and (from 0.1.14, only if you turn on search suggestions, which is off by default) for suggestions as you type in the New Tab search box. While suggestions are on, what you type there is sent to that engine before you press Return.</li>
+    <li><b>A TV on your home network</b> (from 0.1.23), only when you choose Cast to TV. BarkBrowser looks for TVs on your network, then passes the video to the one you pick. The TV isn't given the site's address or your cookies, but that last step isn't encrypted, the TV may keep its own record that something played, and with Chromecast, Google can tell that a cast took place. From 0.1.26 on a Mac with macOS 14.4 or later, Show on TV can send a whole page the same way: BarkBrowser records only its own &ldquo;On TV&rdquo; window and its own sound, keeps a few seconds of it in memory, never on disk, and never sends a window that is showing a password.</li>
+    <li><b>Apple's location service</b> (from 0.1.28), only for sites you give a &ldquo;Real location&rdquo; rule and only if you allow it in macOS. BarkBrowser then asks macOS for your location and gives it only to that site. By default sites are refused, and a made-up location (your VPN server's city or a place you pick) is chosen on your Mac without contacting any service. A made-up location doesn't change your internet address, so sites can still compare the two.</li>
+    <li><b>The Privacy Check page</b>, only when you choose to run it.</li>
+    <li><b>NordVPN</b>, only if you set up the VPN: its servers, and optionally its address check and server list.</li>
+    <li><b>Other WireGuard VPNs</b> (from 0.1.8), only if you import a WireGuard file: that provider's server, plus <b>ipinfo.io</b> to confirm your traffic is leaving through the VPN. ipinfo.io sees the VPN's address, not your own.</li>
+  </ul>
+  <p>None of these requests carry an identifier from BarkBrowser.</p>
+
+  <h2>What the app keeps on your Mac</h2>
+  <ul>
+    <li><b>Encrypted settings:</b> your video pickers and sites, saved searches, favorites, home page, block rules, VPN server, and your Location place and per-site location rules. The key is kept in your login Keychain on this Mac only, and is never synced.</li>
+    <li><b>Plain settings:</b> choices that don't reveal sites or searches, such as the search engine, blocking switches and player options.</li>
+    <li><b>VPN secrets</b> (your Nord service login or key) go in your login Keychain only.</li>
+    <li><b>Saved passwords</b> (from 0.1.25), only if you turn on the password manager, which is off by default. The sites, user names and passwords you save are kept in one encrypted file on your Mac. It opens only on that Mac, with your master password or Touch ID, and is never synced or sent anywhere. Quitting locks it and doesn't delete it. If you forget the master password, nobody can recover it; you can start over, which deletes every saved password. Settings → Passwords → <b>Delete All Saved Passwords</b> deletes the file.</li>
+  </ul>
+  <p>BarkBrowser can reach your Downloads folder, but only to move its own installer, BarkBrowser.dmg, to the Trash after you install, and only if you say yes. It reads nothing else there.</p>
+  <p>Never kept: web addresses you visited, searches you type, page titles or cookies. Passwords are kept only if you turn on the password manager and save them. Settings → Security → <b>Erase All BarkBrowser Data</b> deletes everything above, including the encryption key.</p>
+
+  <h2>What is erased when you quit</h2>
+  <p>Cookies, cache, local storage and other site data, open tabs and back/forward lists, picker results, thumbnails, the Watched list and downloads you didn't save permanently. Temporary files are kept out of Spotlight and Time Machine, and any left after a crash are deleted on the next launch.</p>
+
+  <h2>What BarkBrowser can't control</h2>
+  <ul>
+    <li>Sites you visit, your internet provider and your DNS server can see the connections you make. A VPN hides them from your network, but the VPN provider can see which sites you connect to.</li>
+    <li>macOS may write memory to disk when the Mac sleeps or pages. Turn on FileVault to keep that encrypted.</li>
+    <li>Files you save permanently stay where you put them.</li>
+  </ul>
+
+  <h2>This website</h2>
+  <ul>
+    <li>It is hosted on <b>GitHub Pages</b>. GitHub receives your IP address when you load it, under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+    <li>Fonts load from <b>Google Fonts</b>, which also receives your IP address.</li>
+    <li>The download page asks <b>GitHub's API</b> for the latest version and download count.</li>
+    <li>A simple counter (<b>Abacus</b>) counts visits once per browser per day. The page notes the date of your last visit in your browser's local storage, so you aren't counted twice. No cookies, no profile, nothing else.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>BarkBrowser is a general web browser and collects nothing about anyone, children included.</p>
+
+  <h2>Changes and questions</h2>
+  <p>If this policy changes, the new version will be posted here with a new date. Questions or concerns: <a href="https://github.com/markhydar-code/BarkBrowser-Download/issues/new">open an issue on GitHub</a>.</p>
+</main>
+<footer><span>© 2026 BarkBrowser</span><span><a href="./">Home</a> · <a href="https://github.com/markhydar-code/BarkBrowser-Download/releases">Releases</a> · <a href="https://github.com/markhydar-code/BarkBrowser-Download/issues">Report a problem</a></span></footer>
+</body>
+</html>

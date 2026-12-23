@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>BarkBrowser</title>
+    <link>https://markhydar-code.github.io/BarkBrowser-Download/</link>
+    <item>
+      <title>BarkBrowser 0.1.28</title>
+      <pubDate>Wed, 23 Dec 2026 00:54:34 +0000</pubDate>
+      <sparkle:version>171</sparkle:version>
+      <sparkle:shortVersionString>0.1.28</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/markhydar-code/BarkBrowser-Download/releases/download/v0.1.28/BarkBrowser.dmg" sparkle:edSignature="kOmD8s1BFlKcOpx49LLeeqOaBzXJdUs+/XlHR3HIX2D6g+a2XNCU5hFtr/XX/j33fKXliIn8AfSZhj8nBkfKCg==" length="17306003" type="application/octet-stream"/>
+    </item>
+  </channel>
+</rss>

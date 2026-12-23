@@ -1,0 +1,286 @@
+{
+  "format" : 1,
+  "sites" : [
+    {
+      "about" : "Dailymotion's whole library with its family filter on.",
+      "site" : {
+        "durationSelector" : "duration",
+        "filterStyle" : "none",
+        "homeURL" : "https://api.dailymotion.com/videos?sort=trending&family_filter=true&limit=60&fields=id,title,duration,thumbnail_360_url,url,height",
+        "id" : "5AFE0000-0000-4000-8000-00000000D001",
+        "isPreset" : true,
+        "itemSelector" : "json:list",
+        "linkMustContain" : "dailymotion.com/video/",
+        "linkSelector" : "url",
+        "name" : "Dailymotion",
+        "qualitySelector" : "height",
+        "rating" : "pg13",
+        "searchURLTemplate" : "https://api.dailymotion.com/videos?search={query}&family_filter=true&limit=60&fields=id,title,duration,thumbnail_360_url,url,height",
+        "thumbnailAttributes" : "",
+        "thumbnailSelector" : "thumbnail_360_url",
+        "titleSelector" : "title"
+      }
+    },
+    {
+      "about" : "Films and videos anyone has uploaded to the Internet Archive.",
+      "site" : {
+        "durationSelector" : "runtime",
+        "filterStyle" : "none",
+        "homeURL" : "https://archive.org/advancedsearch.php?q=collection%3Afeature_films+AND+mediatype%3Amovies&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=runtime&sort%5B%5D=downloads+desc&rows=60&output=json",
+        "id" : "5AFE0000-0000-4000-8000-00000000A001",
+        "isPreset" : true,
+        "itemSelector" : "json:response.docs",
+        "linkMustContain" : "/details/",
+        "linkSelector" : "https://archive.org/details/{identifier}",
+        "name" : "Internet Archive",
+        "qualitySelector" : "",
+        "rating" : "r",
+        "searchURLTemplate" : "https://archive.org/advancedsearch.php?q={query}+AND+mediatype%3Amovies&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=runtime&rows=60&output=json",
+        "thumbnailAttributes" : "",
+        "thumbnailSelector" : "https://archive.org/services/img/{identifier}",
+        "titleSelector" : "title"
+      }
+    },
+    {
+      "about" : "NASA's image and video library: launches, missions, space science.",
+      "site" : {
+        "durationSelector" : "",
+        "filterStyle" : "none",
+        "homeURL" : "https://images-api.nasa.gov/search?q=launch&media_type=video&page_size=60&year_start=2024",
+        "id" : "5AFE0000-0000-4000-8000-0000000C0001",
+        "isPreset" : true,
+        "itemSelector" : "json:collection.items",
+        "linkMustContain" : "images.nasa.gov/details/",
+        "linkSelector" : "https://images.nasa.gov/details/{data.0.nasa_id}",
+        "name" : "NASA",
+        "qualitySelector" : "",
+        "rating" : "g",
+        "searchURLTemplate" : "https://images-api.nasa.gov/search?q={query}&media_type=video&page_size=60",
+        "thumbnailAttributes" : "",
+        "thumbnailSelector" : "links.0.href",
+        "titleSelector" : "data.0.title"
+      }
+    },
+    {
+      "about" : "Public television: documentaries, science, history, arts and news.",
+      "site" : {
+        "durationSelector" : "",
+        "filterStyle" : "none",
+        "homeURL" : "https://www.pbs.org/search/?q=nature",
+        "id" : "5AFE0000-0000-4000-8000-0000000C0002",
+        "isPreset" : true,
+        "itemSelector" : "div[class*=video_detail_thumbnail_container]",
+        "linkMustContain" : "/video/",
+        "linkSelector" : "a[href*=\"/video/\"]",
+        "name" : "PBS",
+        "qualitySelector" : "",
+        "rating" : "g",
+        "searchURLTemplate" : "https://www.pbs.org/search/?q={query}",
+        "thumbnailAttributes" : "src srcset",
+        "thumbnailSelector" : "img",
+        "titleSelector" : ""
+      }
+    },
+    {
+      "about" : "U.S. Congress, hearings, briefings and public-affairs programs.",
+      "site" : {
+        "durationSelector" : "",
+        "filterStyle" : "none",
+        "homeURL" : "https://www.c-span.org/search/?searchtype=Videos&query=congress",
+        "id" : "5AFE0000-0000-4000-8000-0000000C0003",
+        "isPreset" : true,
+        "itemSelector" : "li.onevid",
+        "linkMustContain" : "c-span.org/",
+        "linkSelector" : "a.thumb",
+        "name" : "C-SPAN",
+        "qualitySelector" : "",
+        "rating" : "pg",
+        "searchURLTemplate" : "https://www.c-span.org/search/?searchtype=Videos&query={query}",
+        "thumbnailAttributes" : "src data-src",
+        "thumbnailSelector" : "img",
+        "titleSelector" : "a.title"
+      }
+    },
+    {
+      "about" : "Historic films and recordings from the Library of Congress.",
+      "site" : {
+        "durationSelector" : "",
+        "filterStyle" : "none",
+        "homeURL" : "https://www.loc.gov/film-and-videos/?q=film&fo=json&c=60",
+        "id" : "5AFE0000-0000-4000-8000-0000000C0004",
+        "isPreset" : true,
+        "itemSelector" : "json:results",
+        "linkMustContain" : "loc.gov/item/",
+        "linkSelector" : "url",
+        "name" : "Library of Congress",
+        "qualitySelector" : "",
+        "rating" : "g",
+        "searchURLTemplate" : "https://www.loc.gov/film-and-videos/?q={query}&fo=json&c=60",
+        "thumbnailAttributes" : "",
+        "thumbnailSelector" : "image_url",
+        "titleSelector" : "title"
+      }
+    },
+    {
+      "about" : "Educational, industrial and home movies (Internet Archive collection).",
+      "site" : {
+        "durationSelector" : "runtime",
+        "filterStyle" : "none",
+        "homeURL" : "https://archive.org/advancedsearch.php?q=collection%3Aprelinger&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=runtime&sort%5B%5D=downloads+desc&rows=60&output=json",
+        "id" : "5AFE0000-0000-4000-8000-0000000C0005",
+        "isPreset" : true,
+        "itemSelector" : "json:response.docs",
+        "linkMustContain" : "/details/",
+        "linkSelector" : "https://archive.org/details/{identifier}",
+        "name" : "Prelinger Archives",
+        "qualitySelector" : "",
+        "rating" : "g",
+        "searchURLTemplate" : "https://archive.org/advancedsearch.php?q={query}+AND+collection%3Aprelinger&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=runtime&rows=60&output=json",
+        "thumbnailAttributes" : "",
+        "thumbnailSelector" : "https://archive.org/services/img/{identifier}",
+        "titleSelector" : "title"
+      }
+    },
+    {
+      "about" : "Video search across the web with SafeSearch set to strict.",
+      "site" : {
+        "durationSelector" : "div.mc_bc_rc",
+        "filterStyle" : "none",
+        "homeURL" : "https://www.bing.com/videos/search?q=top+videos+today&adlt=strict",
+        "id" : "5AFE0000-0000-4000-8000-0000000C0008",
+        "isPreset" : true,
+        "itemSelector" : "div.mc_vtvc",
+        "linkMustContain" : "/videos/",
+        "linkSelector" : "a.mc_vtvc_link",
+        "name" : "Bing Videos",
+        "qualitySelector" : "",
+        "rating" : "pg13",
+        "searchURLTemplate" : "https://www.bing.com/videos/search?q={query}&adlt=strict",
+        "thumbnailAttributes" : "src data-src-hq",
+        "thumbnailSelector" : "img",
+        "titleSelector" : ""
+      }
+    },
+    {
+      "about" : "Videos from hundreds of independent PeerTube servers, NSFW hidden.",
+      "site" : {
+        "durationSelector" : "duration",
+        "filterStyle" : "none",
+        "homeURL" : "https://sepiasearch.org/api/v1/search/videos?count=60&nsfw=false&sort=-publishedAt",
+        "id" : "5AFE0000-0000-4000-8000-0000000C0009",
+        "isPreset" : true,
+        "itemSelector" : "json:data",
+        "linkMustContain" : "/w",
+        "linkSelector" : "url",
+        "name" : "PeerTube (SepiaSearch)",
+        "qualitySelector" : "",
+        "rating" : "pg13",
+        "searchURLTemplate" : "https://sepiasearch.org/api/v1/search/videos?search={query}&count=60&nsfw=false",
+        "thumbnailAttributes" : "",
+        "thumbnailSelector" : "thumbnailUrl",
+        "titleSelector" : "name"
+      }
+    },
+    {
+      "about" : "Creator videos on the LBRY network, mature content hidden.",
+      "site" : {
+        "durationSelector" : "duration",
+        "filterStyle" : "none",
+        "homeURL" : "https://lighthouse.odysee.tv/search?s=news&size=48&mediaType=video&nsfw=false&include=channel,thumbnail_url,title,duration",
+        "id" : "5AFE0000-0000-4000-8000-0000000C000A",
+        "isPreset" : true,
+        "itemSelector" : "json:",
+        "linkMustContain" : "odysee.com/",
+        "linkSelector" : "https://odysee.com/{name}:{claimId}",
+        "name" : "Odysee",
+        "qualitySelector" : "",
+        "rating" : "pg13",
+        "searchURLTemplate" : "https://lighthouse.odysee.tv/search?s={query}&size=48&mediaType=video&nsfw=false&include=channel,thumbnail_url,title,duration",
+        "thumbnailAttributes" : "",
+        "thumbnailSelector" : "thumbnail_url",
+        "titleSelector" : "title"
+      }
+    },
+    {
+      "about" : "Freely licensed videos on Wikipedia's media library.",
+      "site" : {
+        "durationSelector" : "",
+        "filterStyle" : "none",
+        "homeURL" : "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo+featured&gsrnamespace=6&gsrlimit=60&prop=imageinfo&iiprop=url&iiurlwidth=320&format=json&formatversion=2",
+        "id" : "5AFE0000-0000-4000-8000-0000000C000B",
+        "isPreset" : true,
+        "itemSelector" : "json:query.pages",
+        "linkMustContain" : "commons.wikimedia.org/",
+        "linkSelector" : "imageinfo.0.descriptionurl",
+        "name" : "Wikimedia Commons",
+        "qualitySelector" : "",
+        "rating" : "pg13",
+        "searchURLTemplate" : "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=filetype%3Avideo+{query}&gsrnamespace=6&gsrlimit=60&prop=imageinfo&iiprop=url&iiurlwidth=320&format=json&formatversion=2",
+        "thumbnailAttributes" : "",
+        "thumbnailSelector" : "imageinfo.0.thumburl",
+        "titleSelector" : "title"
+      }
+    },
+    {
+      "about" : "Creator and news videos; nudity not allowed, little other filtering.",
+      "site" : {
+        "durationSelector" : ".video-item--duration",
+        "filterStyle" : "none",
+        "homeURL" : "https://rumble.com/videos?sort=views&date=today",
+        "id" : "5AFE0000-0000-4000-8000-0000000C000C",
+        "isPreset" : true,
+        "itemSelector" : "article.video-item",
+        "linkMustContain" : "rumble.com/v",
+        "linkSelector" : "a.video-item--a",
+        "name" : "Rumble",
+        "qualitySelector" : "",
+        "rating" : "pg13",
+        "searchURLTemplate" : "https://rumble.com/search/video?q={query}",
+        "thumbnailAttributes" : "src",
+        "thumbnailSelector" : "img.video-item--img",
+        "titleSelector" : "h3.video-item--title"
+      }
+    },
+    {
+      "about" : "China's big video site: animation, games, music (mostly Chinese).",
+      "site" : {
+        "durationSelector" : ".bili-video-card__stats__duration",
+        "filterStyle" : "none",
+        "homeURL" : "https://search.bilibili.com/all?keyword=%E7%83%AD%E9%97%A8&order=click",
+        "id" : "5AFE0000-0000-4000-8000-0000000C000D",
+        "isPreset" : true,
+        "itemSelector" : "div.bili-video-card",
+        "linkMustContain" : "/video/BV",
+        "linkSelector" : "a[href*=\"/video/BV\"]",
+        "name" : "Bilibili",
+        "qualitySelector" : "",
+        "rating" : "pg13",
+        "searchURLTemplate" : "https://search.bilibili.com/all?keyword={query}",
+        "thumbnailAttributes" : "src",
+        "thumbnailSelector" : "img",
+        "titleSelector" : "h3"
+      }
+    },
+    {
+      "about" : "Open video platform with lightly moderated uploads. May include not-safe-for-work content.",
+      "site" : {
+        "durationSelector" : ".text-caption",
+        "filterStyle" : "none",
+        "homeURL" : "https://www.bitchute.com/",
+        "id" : "5AFE0000-0000-4000-8000-0000000C000E",
+        "isPreset" : true,
+        "itemSelector" : "div.q-card:has(a[href*=\"/video/\"])",
+        "linkMustContain" : "/video/",
+        "linkSelector" : "a[href*=\"/video/\"]",
+        "name" : "BitChute",
+        "qualitySelector" : "",
+        "rating" : "r",
+        "searchURLTemplate" : "https://www.bitchute.com/search?query={query}&kind=video",
+        "thumbnailAttributes" : "src",
+        "thumbnailSelector" : "img",
+        "titleSelector" : ""
+      }
+    }
+  ],
+  "updated" : "2026-12-17"
+}

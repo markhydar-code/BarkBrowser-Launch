@@ -1,0 +1,226 @@
+{
+  "format": 1,
+  "sites": [
+    {
+      "about": "Huge free tube; search filters by length and HD.",
+      "site": {
+        "durationSelector": ".metadata",
+        "filterStyle": "pathSegments",
+        "homeURL": "https://www.xnxx.com/todays-selection",
+        "id": "0B1E5C7A-1D2E-4C3B-9A10-000000000001",
+        "isPreset": true,
+        "itemSelector": ".thumb-block",
+        "linkMustContain": "/video-",
+        "linkSelector": ".thumb a",
+        "name": "XNXX",
+        "qualitySelector": ".video-hd",
+        "rating": "xxx",
+        "searchURLTemplate": "https://www.xnxx.com/search/{query}",
+        "thumbnailAttributes": "data-src src",
+        "thumbnailSelector": ".thumb img",
+        "titleSelector": ".thumb-under p a"
+      }
+    },
+    {
+      "about": "Big tube with amateur and studio videos; length and quality filters.",
+      "site": {
+        "durationSelector": "[data-role=video-duration]",
+        "filterStyle": "queryParameters",
+        "homeURL": "https://xhamster.com/",
+        "id": "0B1E5C7A-1D2E-4C3B-9A10-000000000002",
+        "isPreset": true,
+        "itemSelector": ".thumb-list__item.video-thumb",
+        "linkMustContain": "/videos/",
+        "linkSelector": "a.video-thumb__image-container",
+        "name": "xHamster",
+        "qualitySelector": "[data-role=video-duration-container]",
+        "rating": "xxx",
+        "searchURLTemplate": "https://xhamster.com/search/{query}",
+        "thumbnailAttributes": "srcset src",
+        "thumbnailSelector": "img.thumb-image-container__image",
+        "titleSelector": "a.video-thumb-info__name"
+      }
+    },
+    {
+      "about": "The biggest tube site: professional and amateur.",
+      "site": {
+        "durationSelector": "var.duration",
+        "filterStyle": "none",
+        "homeURL": "https://www.pornhub.com/video?o=tr",
+        "id": "0B1E5C7A-1D2E-4C3B-9A10-0000000C0001",
+        "isPreset": true,
+        "itemSelector": "li.pcVideoListItem",
+        "linkMustContain": "view_video.php",
+        "linkSelector": "a.linkVideoThumb",
+        "name": "Pornhub",
+        "qualitySelector": "span.hd-thumbnail",
+        "rating": "xxx",
+        "searchURLTemplate": "https://www.pornhub.com/video/search?search={query}",
+        "thumbnailAttributes": "src data-image data-mediumthumb",
+        "thumbnailSelector": "img.thumb",
+        "titleSelector": "span.title a"
+      }
+    },
+    {
+      "about": "Huge free tube with uploads from everywhere.",
+      "site": {
+        "durationSelector": "span.duration",
+        "filterStyle": "none",
+        "homeURL": "https://www.xvideos.com/",
+        "id": "0B1E5C7A-1D2E-4C3B-9A10-0000000C0002",
+        "isPreset": true,
+        "itemSelector": "div.thumb-block",
+        "linkMustContain": "/video.",
+        "linkSelector": ".thumb a",
+        "name": "XVideos",
+        "qualitySelector": "span.video-hd-mark",
+        "rating": "xxx",
+        "searchURLTemplate": "https://www.xvideos.com/?k={query}",
+        "thumbnailAttributes": "data-src src",
+        "thumbnailSelector": ".thumb img",
+        "titleSelector": "p.title a"
+      }
+    },
+    {
+      "about": "Popular clips and full scenes from studios.",
+      "site": {
+        "durationSelector": ".tm_video_duration",
+        "filterStyle": "none",
+        "homeURL": "https://www.redtube.com/",
+        "id": "0B1E5C7A-1D2E-4C3B-9A10-0000000C0003",
+        "isPreset": true,
+        "itemSelector": "li.thumbnail-card",
+        "linkMustContain": "redtube.com/",
+        "linkSelector": "a.video_link",
+        "name": "RedTube",
+        "qualitySelector": "",
+        "rating": "xxx",
+        "searchURLTemplate": "https://www.redtube.com/?search={query}",
+        "thumbnailAttributes": "data-src src",
+        "thumbnailSelector": "img.img_video_list",
+        "titleSelector": "a.video-title-text"
+      }
+    },
+    {
+      "about": "Studio and amateur videos, sorted by what's popular.",
+      "site": {
+        "durationSelector": "[class*=duration]",
+        "filterStyle": "none",
+        "homeURL": "https://www.youporn.com/",
+        "id": "0B1E5C7A-1D2E-4C3B-9A10-0000000C0004",
+        "isPreset": true,
+        "itemSelector": "article.video-box",
+        "linkMustContain": "/watch/",
+        "linkSelector": "a.video-box-image",
+        "name": "YouPorn",
+        "qualitySelector": "",
+        "rating": "xxx",
+        "searchURLTemplate": "https://www.youporn.com/search/?query={query}",
+        "thumbnailAttributes": "data-poster data-src src",
+        "thumbnailSelector": "img.thumb-image",
+        "titleSelector": "a.video-title-text"
+      }
+    },
+    {
+      "about": "Free studio and amateur videos.",
+      "site": {
+        "durationSelector": "[class*=duration]",
+        "filterStyle": "none",
+        "homeURL": "https://www.tube8.com/",
+        "id": "0B1E5C7A-1D2E-4C3B-9A10-0000000C0005",
+        "isPreset": true,
+        "itemSelector": "article.video-box",
+        "linkMustContain": "/porn-video/",
+        "linkSelector": "a.video-box-image",
+        "name": "Tube8",
+        "qualitySelector": "",
+        "rating": "xxx",
+        "searchURLTemplate": "https://www.tube8.com/searches.html?q={query}",
+        "thumbnailAttributes": "data-poster data-src src",
+        "thumbnailSelector": "img.thumb-image",
+        "titleSelector": "a.video-title-text"
+      }
+    },
+    {
+      "about": "Large tube with lots of HD and 4K.",
+      "site": {
+        "durationSelector": "",
+        "filterStyle": "none",
+        "homeURL": "https://spankbang.com/trending_videos/",
+        "id": "0B1E5C7A-1D2E-4C3B-9A10-0000000C0006",
+        "isPreset": true,
+        "itemSelector": "div.js-video-item",
+        "linkMustContain": "/video/",
+        "linkSelector": "a[href*=\"/video/\"]",
+        "name": "SpankBang",
+        "qualitySelector": "",
+        "rating": "xxx",
+        "searchURLTemplate": "https://spankbang.com/s/{query}/",
+        "thumbnailAttributes": "src data-src",
+        "thumbnailSelector": "img",
+        "titleSelector": ""
+      }
+    },
+    {
+      "about": "Long HD scenes, many in 1080p.",
+      "site": {
+        "durationSelector": "",
+        "filterStyle": "none",
+        "homeURL": "https://www.porntrex.com/latest-updates/",
+        "id": "0B1E5C7A-1D2E-4C3B-9A10-0000000C0007",
+        "isPreset": true,
+        "itemSelector": "div.video-item",
+        "linkMustContain": "/video/",
+        "linkSelector": "a.thumb",
+        "name": "PornTrex",
+        "qualitySelector": "",
+        "rating": "xxx",
+        "searchURLTemplate": "https://www.porntrex.com/search/{query}/",
+        "thumbnailAttributes": "data-src src",
+        "thumbnailSelector": "img.cover",
+        "titleSelector": ""
+      }
+    },
+    {
+      "about": "Amateur and studio videos, many long.",
+      "site": {
+        "durationSelector": ".video-duration",
+        "filterStyle": "none",
+        "homeURL": "https://www.tnaflix.com/",
+        "id": "0B1E5C7A-1D2E-4C3B-9A10-0000000C0008",
+        "isPreset": true,
+        "itemSelector": "div.video-list > div",
+        "linkMustContain": "tnaflix.com/",
+        "linkSelector": "a.thumb",
+        "name": "TNAFlix",
+        "qualitySelector": "",
+        "rating": "xxx",
+        "searchURLTemplate": "https://www.tnaflix.com/search?what={query}",
+        "thumbnailAttributes": "src data-src",
+        "thumbnailSelector": "img",
+        "titleSelector": "a.video-title"
+      }
+    },
+    {
+      "about": "HD tube read through its public API.",
+      "site": {
+        "durationSelector": "length_sec",
+        "filterStyle": "none",
+        "homeURL": "https://www.eporner.com/api/v2/video/search/?per_page=60&thumbsize=big&order=latest&format=json",
+        "id": "0B1E5C7A-1D2E-4C3B-9A10-0000000C0009",
+        "isPreset": true,
+        "itemSelector": "json:videos",
+        "linkMustContain": "eporner.com/",
+        "linkSelector": "url",
+        "name": "Eporner",
+        "qualitySelector": "",
+        "rating": "xxx",
+        "searchURLTemplate": "https://www.eporner.com/api/v2/video/search/?query={query}&per_page=60&thumbsize=big&order=top-weekly&format=json",
+        "thumbnailAttributes": "",
+        "thumbnailSelector": "default_thumb.src",
+        "titleSelector": "title"
+      }
+    }
+  ],
+  "updated": "2026-12-17"
+}

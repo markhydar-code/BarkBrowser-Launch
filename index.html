@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BarkBrowser for Mac — the private browser that forgets everything when you quit</title>
+<meta name="description" content="Free private web browser for Mac. Cookies, history, cache and downloads are erased when you quit. Search many video sites at once in one merged page. Built-in ad and tracker blocking, App Lock, a panic key and a browser-only VPN.">
+<link rel="canonical" href="https://markhydar-code.github.io/BarkBrowser-Launch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BarkBrowser">
+<meta property="og:url" content="https://markhydar-code.github.io/BarkBrowser-Launch/">
+<meta property="og:title" content="BarkBrowser for Mac — the private browser that forgets everything when you quit">
+<meta property="og:description" content="Browse anything. Leave no trace when you quit. Free, private, with ad and tracker blocking built in.">
+<meta property="og:image" content="https://markhydar-code.github.io/BarkBrowser-Launch/assets/icon.png">
+<meta property="og:image:alt" content="BarkBrowser icon: a hound on a shield">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BarkBrowser for Mac — leave no trace when you quit">
+<meta name="twitter:description" content="Free private browser for Mac: wipes everything on quit, blocks ads and trackers, locks with Touch ID.">
+<meta name="twitter:image" content="https://markhydar-code.github.io/BarkBrowser-Launch/assets/icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BarkBrowser",
+"description":"Private web browser for Mac that keeps no cookies, history, cache or downloads after you quit, with built-in ad and tracker blocking.",
+"applicationCategory":"BrowserApplication","operatingSystem":"macOS 14 or later",
+"url":"https://markhydar-code.github.io/BarkBrowser-Launch/","downloadUrl":"https://github.com/markhydar-code/BarkBrowser-Download/releases/latest/download/BarkBrowser.dmg","image":"https://markhydar-code.github.io/BarkBrowser-Launch/assets/icon.png",
+"author":{"@type":"Person","name":"Mark Hydar"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--green:#1F4A3A;--deep:#0E241C;--cream:#F4EBD8;--tan:#D98A45;--brown:#5A3519;
+--bg:light-dark(#F4EBD8,#0E241C);--ink:light-dark(#1b1a14,#F4EBD8);--soft:light-dark(#5c5548,#c9c1ae);
+--card:light-dark(#fffaf0,#163428);--line:light-dark(#e0d3b8,#24503f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5.4vw,58px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.primary{background:var(--tan);color:#1b1208}
+.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px #ffffff40}
+
+/* nav + hero: always the green night look */
+.hero{background:radial-gradient(120% 90% at 80% 10%,#2a5e4a 0,var(--green) 40%,var(--deep) 100%);color:var(--cream);padding-top:0}
+nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:18px;max-width:1240px;margin:0 auto}
+nav .logo{display:flex;align-items:center;gap:10px;font:800 20px Archivo,sans-serif;text-decoration:none}
+nav .logo img{width:36px;height:36px;border-radius:9px}
+nav .links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.85;font-weight:500}
+nav .links a:hover,nav .links .btn{opacity:1}
+.herogrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;max-width:1240px;margin:clamp(24px,4vw,56px) auto 0}
+.hero .lead{font-size:19px;color:#e6dcc6;margin:20px 0 28px;max-width:34em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta{margin-top:18px;font-size:14px;color:#b9c7bd}
+
+/* mock window */
+.win{background:#f7f2e7;border-radius:14px;box-shadow:0 40px 80px -30px #000c,0 0 0 1px #0004;overflow:hidden;color:#1b1a14;font-size:13px}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 12px 0;background:#e4dccb}
+.dots{display:flex;gap:6px;margin-right:6px}.dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dots i+i{background:#febc2e}.dots i+i+i{background:#28c840}
+.tab{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px 9px 0 0;background:#f7f2e7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.tab.off{background:transparent;color:#6a6252}
+.tab img{width:14px;height:14px;border-radius:3px}
+.tool{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #e0d6c2}
+.url{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border-radius:8px;padding:7px 10px;color:#5c5548;overflow:hidden;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--green);color:var(--cream);border-radius:999px;padding:5px 10px;font-weight:600;white-space:nowrap}
+.chip b{width:8px;height:8px;border-radius:50%;background:#7fe0a6}
+.chip.vpn{background:#2b241a}
+.page{padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#f7f2e7}
+.page .sh{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.page .sh strong{font:700 15px Archivo,sans-serif}
+.page .sh span{color:#6a6252}
+.vid{border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 1px 0 #e0d6c2}
+.th{aspect-ratio:16/10;position:relative}
+.th em{position:absolute;right:6px;bottom:6px;background:#000a;color:#fff;font-style:normal;font-size:11px;padding:1px 5px;border-radius:4px}
+.vid p{padding:6px 8px 8px;font-size:12px;color:#3d372d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vid p small{display:block;color:#8a816f;font-size:11px}
+.blocked{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#efe6d3;border-radius:8px;padding:8px 12px;color:#5c5548}
+.blocked strong{color:var(--brown)}
+.note{font-size:13px;color:#b9c7bd;margin-top:10px;text-align:right}
+
+/* sections */
+.kicker{color:var(--tan);font-weight:600;margin-bottom:10px}
+.intro{max-width:40em;color:var(--soft);font-size:17px;margin-top:14px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.feat{background:var(--card);border-radius:16px;padding:24px;border:1px solid var(--line)}
+.feat svg{width:40px;height:40px;margin-bottom:14px}
+.feat p{color:var(--soft);margin-top:8px}
+
+.quit{background:var(--green);color:var(--cream)}
+.quit .intro{color:#d7ccb5}
+.wipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:36px}
+.wipe div{border-radius:14px;padding:18px;background:#ffffff10;border:1px solid #ffffff22}
+.wipe strong{display:block;font:800 18px Archivo,sans-serif}
+.wipe span{display:block;margin-top:6px;color:#d7ccb5;font-size:14px}
+.wipe .gone{display:inline-block;margin-top:12px;background:var(--tan);color:#1b1208;font-weight:600;font-size:13px;padding:3px 9px;border-radius:999px}
+.keeps{margin-top:22px;color:#d7ccb5;font-size:15px;max-width:52em}
+.keeps strong{color:var(--cream)}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.keys{display:grid;gap:10px;margin-top:28px}
+.key{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+kbd{font:600 14px Inter,sans-serif;background:var(--bg);border:1px solid var(--line);border-bottom-width:3px;border-radius:7px;padding:3px 8px;white-space:nowrap}
+.vpn{display:grid;gap:12px;margin-top:28px}
+.mode{padding:16px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.mode strong{font:700 17px Archivo,sans-serif}
+.mode p{color:var(--soft);margin-top:4px;font-size:15px}
+
+.get{background:var(--deep);color:var(--cream);text-align:center}
+.get img{width:120px;height:120px;border-radius:28px;box-shadow:0 20px 40px -16px #000}
+.get h2{margin-top:22px}
+.get p{color:#d7ccb5;margin:14px auto 28px;max-width:36em;font-size:17px}
+.get .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.vpnnote{font-size:15px;max-width:40em;margin:-14px auto 24px}
+.dlcount{margin-top:14px;font:700 18px Archivo,sans-serif;color:#F4EBD8}.dlcount b{color:var(--tan);font-size:24px}
+.status{margin-top:18px;font-size:14px;color:#b9c7bd;min-height:1.4em}
+footer{background:var(--deep);color:#9fb3a7;border-top:1px solid #ffffff14;font-size:14px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+
+.btn.small{min-height:40px;padding:0 16px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.badges span{font-size:13px;padding:4px 10px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff26;color:#e6dcc6}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:32px;counter-reset:s}
+.steps div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.steps h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--tan);color:#1b1208;margin-right:10px;font-size:16px}
+.steps p{color:var(--soft);margin-top:8px}
+.perm{display:grid;gap:10px;margin-top:16px}.perm div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.perm span{color:var(--soft)}
+.privacy{background:var(--green);color:var(--cream);border-radius:20px;padding:clamp(24px,4vw,48px)}.privacy p{margin-top:14px;color:#d7ccb5;max-width:46em;font-size:17px}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:600;cursor:pointer;font-size:17px}details p{margin-top:10px;color:var(--soft)}
+code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
+.pc{background:var(--card)}
+.scores{display:grid;gap:12px;margin-top:26px}
+.score{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 3em;gap:12px;align-items:center}
+.score b{font:700 17px Archivo,sans-serif}.score i{display:block;height:14px;border-radius:7px;background:var(--line)}.score i u{display:block;height:100%;border-radius:7px;background:var(--green)}
+.score.top i u{background:var(--tan)}.score em{font:800 22px Archivo,sans-serif;font-style:normal;text-align:right}
+.score span{grid-column:1/-1;color:var(--soft);font-size:14px;margin-top:-6px}
+.small{color:var(--soft);font-size:14px;margin-top:10px}
+.tests{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.tests li{padding-left:28px;position:relative;color:var(--soft)}.tests li b{color:var(--ink)}
+.tests li::before{content:"";position:absolute;left:0;top:.35em;width:16px;height:16px;border-radius:50%;background:var(--tan)}
+#prot li::before{background:var(--green)}
+.sites{background:radial-gradient(120% 90% at 20% 0,#2a5e4a 0,var(--green) 45%,var(--deep) 100%);color:var(--cream)}.sites h2{font-size:clamp(36px,5vw,60px)}.sites .intro{color:#e6dcc6}.sites .feat{background:#ffffff10;border-color:#ffffff22}.sites .feat p{color:#d7ccb5}.sites .feat svg{--green:#cfe3d6}.sites .srcs div{background:#ffffff10;border-color:#ffffff26}.sites .srcs div small{color:#c9c1ae}.one{background:var(--tan)!important;color:#1b1208!important}.one span{color:#3a2a14!important}
+.flow{display:grid;grid-template-columns:minmax(0,3fr) auto minmax(0,2fr);gap:18px;align-items:center;margin-top:36px}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:10px}
+.srcs div{padding:14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:600}
+.srcs div small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.arrow{font:800 36px Archivo,sans-serif;color:var(--tan)}
+.one{padding:22px;border-radius:16px;background:var(--green);color:var(--cream)}.one strong{display:block;font:800 22px Archivo,sans-serif}.one span{display:block;margin-top:6px;color:#d7ccb5}
+.sites .keeps{color:#d7ccb5}.sites .keeps b{color:var(--cream)}
+@media(max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}}
+.shots{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.slide{flex:0 0 100%;scroll-snap-align:start;padding:2px}
+.slide{align-self:center}
+.shot{display:block;width:100%;height:auto;background:#f7f2e7}
+.cap{margin:0;padding:8px 12px;background:#efe6d3;color:#5c5548;font-size:12px}
+.ctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.nav{width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1c;color:var(--cream);font:700 24px/1 Inter,sans-serif;cursor:pointer}
+.nav:hover{background:#ffffff30}.nav:focus-visible,.pips button:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+.pips{display:flex;gap:4px}.pips button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.pips button::after{content:"";width:10px;height:10px;border-radius:50%;background:#ffffff55}
+.pips button[aria-current=true]::after{background:var(--tan);width:26px;border-radius:5px}
+.th svg{display:block;width:100%;height:100%}
+.pcres{padding:16px;background:#f7f2e7}
+.pctop{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pctop strong{display:block;font:800 20px Archivo,sans-serif}.pctop span{display:block;color:#5c5548}.pctop .fp{color:#1F4A3A;font-weight:600;margin-top:2px}
+.pcres .ring{border-radius:50%;display:grid;place-items:center;flex:none;width:96px;height:96px;background:conic-gradient(#D98A45 calc(var(--v)*1%),#e0d3b8 0)}
+.pcres .ring div{border-radius:50%;display:grid;place-items:center;align-content:center;text-align:center;font-family:Archivo,sans-serif;font-weight:800;line-height:1;width:76px;height:76px;background:#f7f2e7;font-size:28px;color:#1b1a14}.pcres .ring small{display:block;margin-top:3px;font:500 11px Inter,sans-serif;color:#6a6252}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.cats div{background:#fff;border-radius:8px;padding:9px 11px;box-shadow:0 1px 0 #e0d6c2}
+.cats b{display:flex;justify-content:space-between;gap:8px;font-weight:600}.cats b em{font-style:normal;color:#1F4A3A;white-space:nowrap}
+.cats small{display:block;color:#6a6252;margin-top:3px;font-size:12px;line-height:1.35}
+.cmp{padding:12px;background:#f7f2e7}
+.cmpscroll{overflow-x:auto}
+.cmp table{border-collapse:collapse;width:100%;font-size:12px}
+.cmp th,.cmp td{padding:6px 5px;text-align:center;border-bottom:1px solid #e6dcc8}
+.cmp th{font-weight:600;color:#3d372d;line-height:1.2;vertical-align:bottom}
+.cmp td:first-child,.cmp th:first-child{text-align:left;min-width:9.5em;position:sticky;left:0;background:#f7f2e7;z-index:1}
+.cmphint{display:none;font-size:13px;color:#6a6252;margin:0 0 6px}@media(max-width:600px){.cmphint{display:block}}
+.cmp th.us,.cmp td.us{background:#1F4A3A;color:#F4EBD8}
+.cmp i{font-style:normal;font-weight:700}.cmp .y{color:#1F4A3A}.cmp .us .y{color:#F4EBD8}.cmp .n{color:#a29882}.cmp .p{color:#a0592b}
+.cmpnote{margin-top:8px;font-size:11px;color:#6a6252;line-height:1.4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:860px){.herogrid,.two{grid-template-columns:minmax(0,1fr)}.page{grid-template-columns:repeat(2,minmax(0,1fr))}.page .vid:nth-of-type(n+5){display:none}}
+@media(max-width:860px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){nav .links a:not([data-dl]){display:none}.tab.off{display:none}.chip.vpn{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <nav>
+    <a class="logo" href="#top"><img src="assets/icon.png" alt="">BarkBrowser</a>
+    <div class="links"><a href="#features">Privacy &amp; security</a><a href="#privacy-check">Privacy score</a><a href="#controls">Controls</a><a href="#sites">Every site, one page</a><a href="#install">Install</a><a href="#faq">FAQ</a><a class="btn primary small" data-dl href="https://github.com/markhydar-code/BarkBrowser-Download/releases/latest/download/BarkBrowser.dmg">Download</a></div>
+  </nav>
+  <div class="herogrid" id="top">
+    <div>
+      <h1>Private and secure by design. Nothing left behind.</h1>
+      <p class="lead">BarkBrowser is a Mac browser that erases everything the moment you quit and blocks trackers and fingerprinting from the first page. It also pulls all your video sites into one page.</p>
+      <div class="cta"><a class="btn primary" data-dl href="https://github.com/markhydar-code/BarkBrowser-Download/releases/latest/download/BarkBrowser.dmg"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.8zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"/></svg>Download for Mac</a><a class="btn ghost" href="#features">How it protects you</a></div>
+      <p class="meta" id="release-meta">Free · macOS 14 or later · Apple silicon and Intel</p><p class="dlcount" id="dlcount" hidden></p><p class="meta" id="site-stats" hidden></p><p class="meta" id="soonnote" hidden>Coming soon. On GitHub, choose Watch → Custom → Releases to hear the moment it’s out.</p><div class="badges"><span>Notarized by Apple</span><span>No account</span><span>No analytics</span><span>Nothing saved to disk</span></div>
+    </div>
+    <div>
+      <div class="shots" id="shots" aria-roledescription="carousel" aria-label="BarkBrowser screens">
+        <div class="track" id="track" tabindex="0">
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4: BarkBrowser compared with other browsers' private modes">
+            <div class="win">
+              <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">How it compares</div></div>
+              <div class="cmp"><p class="cmphint">Swipe the table to see Firefox, Brave and Tor →</p><div class="cmpscroll"><table id="cmp"></table></div><p class="cmpnote" id="cmpnote"></p></div>
+            </div>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Privacy Check in BarkBrowser, Strict mode, score 100">
+            <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">Privacy Check · Strict</div></div><a href="assets/shots/privacy-strict.jpg"><img class="shot" src="assets/shots/privacy-strict-crop.jpg" width="1020" height="380" alt="Screenshot: Privacy Check run in BarkBrowser with the Strict preset. Score 100: 33 passed, 0 warnings, 0 failed."></a><p class="cap">Real screenshot · BarkBrowser, Strict preset · December 2026</p></div>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4: Settings, Privacy: every protection with its test result">
+            <div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">Settings · Privacy</div></div><a href="assets/shots/privacy-results.jpg"><img class="shot" src="assets/shots/privacy-results-crop.jpg" width="715" height="620" alt="Screenshot: BarkBrowser Settings, Privacy page. Score 100, Strict preset selected, and a PASS badge beside each protection switch."></a><p class="cap">Real screenshot · each switch shows its Privacy Check result</p></div>
+          </div>
+          <div class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4: the video picker, one search merged from four sites">
+            <div class="win">
+              <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="tab"><img src="assets/favicon.png" alt="">Video picker</div><div class="tab off">New Tab</div></div>
+              <div class="tool"><span class="chip"><b></b>Session · wipes on quit</span><div class="url">🔒&nbsp;mountains</div><span class="chip vpn"><b></b>VPN</span></div>
+              <div class="page" id="grid"></div>
+            </div>
+          </div>
+        </div>
+        <div class="ctl"><button class="nav" id="prev" aria-label="Previous screen">‹</button><div class="pips" id="pips"></div><button class="nav" id="next" aria-label="Next screen">›</button></div>
+      </div>
+      
+    </div>
+  </div>
+</header>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <p class="kicker">Privacy and security first</p>
+    <h2>Every protection on from the first page</h2>
+    <p class="intro">No extensions, no profiles, no separate VPN app to remember. BarkBrowser is built around one idea: what you do in it stays private while you browse, and is gone when you stop. Settings → Privacy shows every protection with its own switch.</p>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+
+<section class="band pc" id="privacy-check">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Don't take our word for it</p>
+      <h2>Scores 100 on Privacy Check</h2>
+      <p class="intro">Privacy Check is a free test page that looks for every way a site could recognise you or remember you after you leave. Run it in BarkBrowser from Settings → Privacy, or open it in any browser to compare.</p>
+      <div class="scores" id="scores"></div>
+      <p class="small">Scores from the built-in Privacy Check, VPN off.</p>
+      <div class="cta" style="margin-top:24px"><a class="btn primary" href="https://markhydar-code.github.io/PrivacyCheck/">Run Privacy Check</a></div>
+    </div>
+    <div>
+      <h3>What it tests</h3>
+      <ul class="tests" id="tests"></ul>
+    </div>
+  </div>
+</section>
+<section class="band quit" id="quit">
+  <div class="wrap">
+    <p class="kicker">When you press ⌘Q or close the last window</p>
+    <h2>The whole session goes with it</h2>
+    <p class="intro">BarkBrowser never writes browsing data to disk. Quitting throws away the in-memory store, and anything that had to touch disk is deleted on the way out.</p>
+    <div class="wipe" id="wipe"></div>
+    <p class="keeps"><strong>What stays:</strong> only your Settings, favorites, saved searches and, if you turn on the password manager, saved passwords, because you chose to keep them. Want a clean slate without quitting? Start Fresh clears the current session in one click.</p>
+  </div>
+</section>
+
+<section class="band" id="controls">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Someone walks in</p>
+      <h2>Hide it in a keystroke</h2>
+      <p class="intro">Panic closes every tab and wipes the session. App Lock covers the window with a harmless news page until you unlock with Touch ID.</p>
+      
+    </div>
+    <div>
+      <p class="kicker">Network privacy</p>
+      <h2>A VPN inside the browser</h2>
+      <p class="intro">Bring your NordVPN account and pick how BarkBrowser uses it. A setup wizard in Settings walks you through it, and the toolbar light shows when you are protected.</p>
+      <p class="small">A VPN is optional. Without one, BarkBrowser still wipes everything on quit, blocks ads and trackers, and masks fingerprints, but sites can see your IP address and your provider can see which sites you visit. BarkBrowser can connect through NordVPN, or any VPN that gives you a WireGuard file, such as Mullvad or Proton VPN.</p>
+      <div class="vpn" id="vpn"></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band sites" id="sites">
+  <div class="wrap">
+    <p class="kicker">The video picker</p>
+    <h2>All your video sites. One page.</h2>
+    <p class="intro">Stop opening a tab for every site. A video picker pulls several video and streaming sites into one page: type one search and BarkBrowser sends it to every site at once, then mixes the results into a single grid. Each site is read privately, with the same blocking, VPN and wipe-on-quit as your tabs.</p>
+    <div class="flow" aria-hidden="true"><div class="srcs" id="srcs"></div><div class="arrow">→</div><div class="one"><strong>One grid</strong><span>Mixed results, newest first, each card marked with its site</span></div></div>
+    <div class="feats" id="pick"></div>
+    <p class="keeps">Starts with three general sites built in: Dailymotion, the Internet Archive and YouTube. Add more with the <b>Import Sites</b> wizard, from our tested list or your own file, or add any video site with <b>Add Custom Site</b> and click <b>Test</b> to see how many videos it finds.</p>
+  </div>
+</section>
+
+<section class="band" id="install" style="background:var(--card)">
+  <div class="wrap">
+    <p class="kicker">Install</p>
+    <h2>Up and running in a minute</h2>
+    <div class="steps">
+      <div><h3>Download</h3><p>Get <b>BarkBrowser.dmg</b> and open it.</p></div>
+      <div><h3>Drag to Applications</h3><p>Drag BarkBrowser into the Applications folder, then open it from there.</p></div>
+      <div><h3>Start browsing</h3><p>BarkBrowser offers to eject the installer and move BarkBrowser.dmg to the Trash. A short welcome card explains the optional VPN. Ad and tracker lists download on the first page, in about five seconds.</p></div>
+    </div>
+    <h3 style="margin-top:40px">What macOS may ask for, and why</h3>
+    <div class="perm">
+      <div><b>Touch ID</b><span>Only if you turn on App Lock, to unlock the window.</span></div>
+      <div><b>Downloads folder</b><span>Only to move the installer (BarkBrowser.dmg) to the Trash after you install, if you say yes.</span></div>
+      <div><b>Keychain</b><span>Only if you set up the VPN, to keep your VPN key encrypted on your Mac.</span></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="faq">
+  <div class="wrap" style="max-width:820px">
+    <p class="kicker">FAQ</p>
+    <h2>Questions</h2>
+    <div id="faqs"></div>
+  </div>
+</section>
+
+<section class="band" id="help" style="background:var(--card)">
+  <div class="wrap" style="max-width:820px">
+    <p class="kicker">Help</p>
+    <h2>Something not working?</h2>
+    <div id="helps"></div>
+    <p style="margin-top:22px">Still stuck? <a href="https://github.com/markhydar-code/BarkBrowser-Download/issues/new">Report a problem</a>. Say which Mac and macOS version you use and which site misbehaves.</p>
+  </div>
+</section>
+<section class="band get" id="get">
+  <div class="wrap">
+    <img src="assets/icon.png" alt="BarkBrowser icon: a hound on a shield">
+    <h2>Private browsing, every site on one page.</h2>
+    <p>Free, for Macs running macOS 14 or later. An iPhone version comes later.</p>
+    <p class="vpnnote">A VPN is optional. Without one, BarkBrowser still wipes everything on quit, blocks ads and trackers, and masks fingerprints, but sites can see your IP address and your provider can see which sites you visit. BarkBrowser can connect through NordVPN if you have it.</p><div class="cta"><a class="btn primary" data-dl href="https://github.com/markhydar-code/BarkBrowser-Download/releases/latest/download/BarkBrowser.dmg">Download for Mac</a></div><p class="status"><a href="https://github.com/markhydar-code/BarkBrowser-Download/releases">Release notes and previous versions</a></p>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap"><span>© 2026 BarkBrowser</span><span><a href="https://github.com/markhydar-code/BarkBrowser-Download/releases">Releases</a> · <a href="https://github.com/markhydar-code/BarkBrowser-Download/issues">Report a problem</a> · <a href="privacy.html">Privacy policy</a></span></div>
+</footer>
+
+<script>
+{
+const ic={
+ wipe:'<path d="M6 20h28l-3 16H9z" fill="var(--tan)"/><path d="M4 14h32v6H4z" fill="var(--green)"/><path d="M15 8h10v6H15z" fill="var(--brown)"/>',
+ block:'<circle cx="20" cy="20" r="16" fill="var(--green)"/><path d="M9 31 31 9" stroke="var(--tan)" stroke-width="5"/>',
+ grid:'<rect x="4" y="6" width="14" height="12" rx="3" fill="var(--green)"/><rect x="22" y="6" width="14" height="12" rx="3" fill="var(--tan)"/><rect x="4" y="22" width="14" height="12" rx="3" fill="var(--tan)"/><rect x="22" y="22" width="14" height="12" rx="3" fill="var(--green)"/>',
+ play:'<rect x="3" y="7" width="34" height="24" rx="5" fill="var(--green)"/><path d="M16 13v12l10-6z" fill="var(--tan)"/>',
+ lock:'<rect x="7" y="17" width="26" height="19" rx="4" fill="var(--green)"/><path d="M13 17v-5a7 7 0 0 1 14 0v5" stroke="var(--tan)" stroke-width="4" fill="none"/>',
+ shield:'<path d="M20 3 35 9v10c0 9-6 15-15 18C11 34 5 28 5 19V9z" fill="var(--green)"/><path d="M13 20l5 5 9-10" stroke="var(--tan)" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ search:'<circle cx="17" cy="17" r="11" fill="none" stroke="var(--green)" stroke-width="5"/><path d="M25 25l10 10" stroke="var(--tan)" stroke-width="6" stroke-linecap="round"/>',
+ panic:'<circle cx="20" cy="20" r="16" fill="var(--tan)"/><path d="M20 10v12" stroke="var(--green)" stroke-width="5" stroke-linecap="round"/><circle cx="20" cy="29" r="3" fill="var(--green)"/>',
+ vpn:'<circle cx="20" cy="20" r="16" fill="var(--green)"/><path d="M4 20h32M20 4c6 5 6 27 0 32M20 4c-6 5-6 27 0 32" stroke="var(--tan)" stroke-width="3" fill="none"/>',
+ skip:'<rect x="3" y="7" width="34" height="24" rx="5" fill="var(--green)"/><path d="M12 13v12l9-6zM21 13v12l9-6z" fill="var(--tan)"/>',
+ star:'<path d="m20 4 5 10 11 1.6-8 7.8 2 11L20 29l-10 5.4 2-11-8-7.8L15 14z" fill="var(--tan)"/><circle cx="20" cy="20" r="5" fill="var(--green)"/>',
+ check:'<rect x="5" y="5" width="30" height="30" rx="7" fill="var(--green)"/><path d="M12 20l6 6 11-12" stroke="var(--tan)" stroke-width="4" fill="none" stroke-linecap="round"/>',
+ eye:'<path d="M3 20c5-8 11-12 17-12s12 4 17 12c-5 8-11 12-17 12S8 28 3 20z" fill="var(--green)"/><circle cx="20" cy="20" r="6" fill="var(--tan)"/><path d="M6 34 34 6" stroke="var(--tan)" stroke-width="4"/>',
+ mac:'<rect x="4" y="6" width="32" height="22" rx="3" fill="var(--green)"/><rect x="8" y="10" width="9" height="14" rx="1" fill="var(--tan)"/><path d="M14 34h12" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>',
+ rate:'<rect x="3" y="11" width="15" height="18" rx="4" fill="var(--green)"/><rect x="22" y="11" width="15" height="18" rx="4" fill="none" stroke="var(--tan)" stroke-width="3"/>',
+ tabs:'<path d="M4 12h12l3 4h17v18H4z" fill="var(--green)"/><path d="M20 8h10l3 4H20z" fill="var(--tan)"/>',
+ tv:'<rect x="3" y="6" width="34" height="22" rx="3" fill="var(--green)"/><path d="M16 12v10l9-5z" fill="var(--tan)"/><path d="M13 34h14" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>',
+ key:'<circle cx="13" cy="20" r="9" fill="var(--green)"/><circle cx="13" cy="20" r="3" fill="var(--tan)"/><path d="M21 20h15M30 20v6M35 20v5" stroke="var(--tan)" stroke-width="4" stroke-linecap="round"/>',
+ pin:'<path d="M20 36s-11-11-11-19a11 11 0 0 1 22 0c0 8-11 19-11 19z" fill="var(--green)"/><circle cx="20" cy="17" r="4" fill="var(--tan)"/>',
+ cc:'<rect x="3" y="8" width="34" height="24" rx="5" fill="var(--green)"/><path d="M8 22h11M8 27h7M22 27h10" stroke="var(--tan)" stroke-width="3" stroke-linecap="round"/>'
+};
+const feats=[
+ ['wipe','Wipes everything on quit','Cookies, history, cache, site storage and downloads are kept in memory and erased when you quit or close the last window. Clear Browsing, at the end of the tab row, wipes them any time.'],
+ ['block','Ad and tracker blocking','EasyList and EasyPrivacy rules run inside WebKit, so trackers never load. Pages that check for ad blockers keep working.'],
+ ['shield','Fingerprint protection','Canvas, audio, fonts, voices and WebGPU give sites nothing stable to recognise you by. WebRTC is off, Global Privacy Control is sent and look-alike cookies are refused.'],
+ ['check','Privacy Check built in','Strict, Balanced and Compatible presets, one switch per protection, and each switch shows its test result. Results grey out when a setting changes, so you know to run it again.'],
+ ['lock','App Lock with a decoy','Lock with Touch ID. While locked, the window shows an ordinary news page instead of what you were viewing.'],
+ ['eye','Settings stay private','Turn on Lock Settings and Settings asks for Touch ID, with sensitive site names and saved searches hidden until you choose Show.'],
+ ['key','Optional password manager','Off until you turn it on. Saved sign-ins live in one encrypted file on your Mac, unlocked with a master password, are never synced or sent anywhere, and fill only on the exact site they were saved for.'],
+ ['panic','Panic key','Press Esc three times to close every tab and wipe the session at once.'],
+ ['pin','You choose your location','Sites that ask where you are are refused by default. Or give them your VPN server\'s city or a place you pick, with a matching time zone, or your real location for sites you choose. Everything is decided per site in Settings → Location.'],
+ ['vpn','A VPN for the browser only','Optional. Use your NordVPN account, or import a WireGuard file from Mullvad, Proton VPN and others, for BarkBrowser alone, with a kill switch. A toolbar pill always shows whether the VPN is on or off.'],
+ ['mac','Feels like a Mac app','Find in page, page zoom, Print, a familiar tab strip and favorites bar, and Settings laid out like System Settings.']
+];
+document.getElementById('feats').innerHTML=feats.map(([i,t,d])=>`<div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const srcs=[['Site A','search results'],['Site B','search results'],['Site C','home feed'],['Site D','home feed']];
+document.getElementById('srcs').innerHTML=srcs.map(([t,d])=>`<div>${t}<small>${d}</small></div>`).join('');
+const pick=[
+ ['search','One search, every site','Type in the address bar and it goes to every site in the picker. Results come back mixed into one grid, and the Results pill brings you back exactly where you were.'],
+ ['rate','Site catalog and ratings','Pick from a catalog of tested sites, each with a content rating and its logo. Filter by rating to build a family-friendly picker in a click.'],
+ ['grid','Home feeds blended','Before you search, each site\'s front page is mixed into one feed. Or show the sites\' own pages side by side.'],
+ ['play','Multiview','Watch up to 16 results together, with player-only full screen (⇧⌘F) and Previous and Next on every player.'],
+ ['skip','Video ads skipped','Players are told the ad already ran, so videos start at once. An ad that still plays is muted and skipped for you.'],
+ ['tv','Cast to your TV','Send a video to an Apple TV, an AirPlay TV or a Chromecast, or put a whole page, picker or Multiview on the TV (macOS 14.4 or later). BarkBrowser passes the video itself, through its VPN, so the TV never gets the site\'s address. Copy-protected video can\'t be cast.'],
+ ['cc','Theater Mode and captions','Press T for a wide player across the top of the page. Turn on the video\'s own captions or YouTube\'s, or open an .srt or .vtt file, in three sizes.'],
+ ['search','YouTube in the picker','YouTube sits alongside your other sites, read privately like the rest. If YouTube refuses your VPN, an optional switch lets it alone go around the VPN.'],
+ ['star','Saved searches','Save the current search from the menu, with length and quality filters, and see the exact query on the line under the box. Kept encrypted.']
+];
+document.getElementById('pick').innerHTML=pick.map(([i,t,d])=>`<div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const wipe=[['Cookies','Every login and tracker cookie'],['History','Pages and searches you visited'],['Cache','Images, scripts and site data'],['Downloads','Files saved during the session'],['Block lists','The downloaded rule cache']];
+document.getElementById('wipe').innerHTML=wipe.map(([t,d])=>`<div><strong>${t}</strong><span>${d}</span><span class="gone">Erased</span></div>`).join('');
+
+
+const vpn=[['Require VPN','A kill switch: pages will not load unless the VPN is connected.'],['Browser-only proxy','Only BarkBrowser traffic goes through the VPN. The rest of your Mac is untouched.'],['WireGuard helper','A fast NordLynx tunnel run by a small built-in helper.']];
+document.getElementById('vpn').innerHTML=vpn.map(([t,d])=>`<div class="mode"><strong>${t}</strong><p>${d}</p></div>`).join('');
+
+const sky=(a,b)=>`<defs><linearGradient id="g${a.slice(1)}${b.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="160" height="100" fill="url(#g${a.slice(1)}${b.slice(1)})"/>`;
+const scenes=[
+ sky('#f2b77a','#f6e1c0')+'<circle cx="118" cy="40" r="12" fill="#fff3d6"/><path d="M0 78 40 34l22 24 26-30 40 50H0z" fill="#4d6b5c"/><path d="M48 70 70 46l14 14 18-18 30 36H40z" fill="#2a4a3c"/><path d="M0 100V82q40-8 80 0t80-4v22z" fill="#1F4A3A"/><path d="M70 100q8-12 4-22" stroke="#d9c39a" stroke-width="3" fill="none"/>',
+ sky('#1c2a3a','#3d4f63')+'<path d="M0 100V46h18V30h20v22h14V20h22v34h16V38h24v26h18V44h28v56z" fill="#0f1823"/><g fill="#f2c46b">'+[[24,36],[30,44],[60,28],[66,40],[96,46],[120,52],[140,54],[146,62],[62,52]].map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="5"/>`).join('')+'</g><g stroke="#9fb3c7" stroke-width="1" opacity=".6">'+Array.from({length:14},(_,i)=>`<path d="M${i*12+4} ${i%3*10}l-4 14"/>`).join('')+'</g><path d="M0 92h160v8H0z" fill="#2b3a4a"/><path d="M20 94h30M80 96h40" stroke="#f2c46b" stroke-width="2" opacity=".5"/>',
+ sky('#9cc7d6','#e8f1ee')+'<path d="M0 60 30 40l20 14 30-22 34 26 22-12 24 14v10H0z" fill="#6f8f9c"/><rect y="62" width="160" height="38" fill="#4f8a9c"/><path d="M0 62 30 72l20-6 30 10 34-8 22 6 24-4" fill="#6f8f9c" opacity=".45"/><path d="M14 80h40M70 88h50M100 76h30" stroke="#d7eef2" stroke-width="2" opacity=".7"/>',
+ sky('#f0c98a','#f7e7c8')+'<path d="M0 64q50-12 80-4t80-6v46H0z" fill="#c98a4b"/><path d="M60 100 78 62h4l18 38z" fill="#4a3a2c"/><path d="M80 66v6M80 78v8M80 92v8" stroke="#f4ebd8" stroke-width="2"/><circle cx="34" cy="30" r="10" fill="#fff1cf"/><path d="M120 64v-14M114 52h12" stroke="#5a3519" stroke-width="3"/>',
+ sky('#cfe0d0','#eef2e4')+'<g fill="#2a5e4a">'+[[10,70],[30,60],[132,62],[150,72],[118,74]].map(([x,y])=>`<path d="M${x} ${y-34}l12 34h-24z"/>`).join('')+'</g><path d="M58 64 80 46l22 18v26H58z" fill="#8a5a33"/><path d="M54 66 80 42l26 24" stroke="#5a3519" stroke-width="5" fill="none"/><rect x="74" y="72" width="12" height="18" fill="#3a2210"/><rect x="62" y="68" width="9" height="8" fill="#f2c46b"/><rect y="88" width="160" height="12" fill="#5d7f5a"/>',
+ sky('#f6a96b','#fbe0b5')+'<circle cx="80" cy="66" r="16" fill="#ffe7b0"/><rect y="66" width="160" height="34" fill="#3f6e7f"/><path d="M60 72h40M66 80h28M72 88h16" stroke="#ffd79a" stroke-width="2" opacity=".8"/><path d="M14 66V46h6v20M10 50h14" stroke="#2b241a" stroke-width="3"/><path d="M120 70l10-18 2 18zM110 70h30l-4 6h-22z" fill="#2b241a"/>'
+];
+const vids=[['Mountain trail at dusk','Site A · 12:04'],['City walk, rainy night','Site B · 8:31'],['Lake timelapse','Site C · 3:47'],['Road trip highlights','Site D · 21:10'],['Forest cabin tour','Site A · 6:55'],['Harbor sunrise','Site C · 4:20']];
+document.getElementById('grid').innerHTML='<div class="sh"><strong>One search, 4 sites</strong><span>merged · newest first</span></div>'+
+ vids.map(([t,s],i)=>`<div class="vid"><div class="th"><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${scenes[i]}</svg><em>${s.split('· ')[1]}</em></div><p>${t}<small>${s.split(' ·')[0]}</small></p></div>`).join('')+
+ '<div class="blocked"><span><strong>148</strong> ads and trackers blocked</span><span>Nothing saved to disk</span></div>';
+
+
+const Y='<i class="y" title="Yes">✓</i>',N='<i class="n" title="No">–</i>',P='<i class="p" title="Partly">◐</i>';
+const cols=['BarkBrowser','Safari Private','Chrome Incognito','Firefox Private','Brave Private','Tor Browser'];
+const rows=[
+ ['Decoy page while locked',Y,N,N,N,N,N],
+ ['One search across many video sites',Y,N,N,N,N,N],
+ ['Panic key wipes everything',Y,N,N,N,N,P],
+ ['Lock with Touch ID',Y,Y,N,N,N,N],
+ ['Ads blocked, built in',Y,N,N,N,Y,N],
+ ['VPN or proxy in the browser',Y,P,N,P,P,Y],
+ ['Fingerprint protection',Y,Y,N,P,Y,Y],
+ ['Trackers blocked, built in',Y,Y,P,Y,Y,P],
+ ['Nothing kept after you close it',Y,Y,Y,Y,Y,Y]
+];
+document.getElementById('cmp').innerHTML='<thead><tr><th scope="col"><span class="sr">Feature</span></th>'+cols.map((c,i)=>`<th scope="col"${i?'':' class="us"'}>${c}</th>`).join('')+'</tr></thead><tbody>'+
+ rows.map(([t,...v])=>`<tr><td>${t}</td>${v.map((x,i)=>`<td${i?'':' class="us"'}>${x}</td>`).join('')}</tr>`).join('')+'</tbody>';
+document.getElementById('cmpnote').innerHTML='✓ yes · ◐ partly · – no. Default settings, from each maker\'s documentation, as of December 2026. Partly: Chrome Incognito blocks third-party cookies only; Tor isolates trackers per site rather than blocking them, and its New Identity button (not a key) closes everything; Firefox blocks known fingerprinters only; Safari\'s iCloud Private Relay needs iCloud+; Mozilla VPN and Brave VPN are paid and cover the whole Mac. BarkBrowser\'s VPN uses your own NordVPN account.';
+
+{const track=document.getElementById('track'),slides=[...track.children],pips=document.getElementById('pips'),shots=document.getElementById('shots');
+ const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ pips.innerHTML=slides.map((s,i)=>`<button aria-label="Show screen ${i+1}: ${s.getAttribute('aria-label').replace(/^\d of \d: /,'')}"></button>`).join('');
+ const dots=[...pips.children];let cur=0,timer=null,held=false;
+ const go=i=>{cur=(i+slides.length)%slides.length;track.scrollTo({left:cur*track.clientWidth,behavior:still()?'auto':'smooth'})};
+ const mark=()=>{cur=Math.round(track.scrollLeft/track.clientWidth);dots.forEach((d,j)=>d.setAttribute('aria-current',j===cur))};
+ let st;track.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(mark,60)});mark();
+ dots.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
+ document.getElementById('prev').addEventListener('click',()=>go(cur-1));document.getElementById('next').addEventListener('click',()=>go(cur+1));
+ track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+ const stop=()=>{clearInterval(timer);timer=null},start=()=>{stop();if(!held&&!still()&&!document.hidden)timer=setInterval(()=>go(cur+1),6000)};
+ shots.addEventListener('mouseenter',()=>{held=true;stop()});shots.addEventListener('mouseleave',()=>{held=shots.contains(document.activeElement);start()});
+ shots.addEventListener('focusin',()=>{held=true;stop()});shots.addEventListener('focusout',e=>{if(!shots.contains(e.relatedTarget)){held=shots.matches(':hover');start()}});
+ document.addEventListener('visibilitychange',()=>document.hidden?stop():start());start();}
+
+
+
+document.querySelectorAll('[data-dl]').forEach(a=>{a.dataset.label=a.lastChild.textContent});
+const soon=()=>{document.querySelectorAll('[data-dl]').forEach(a=>{a.href='https://github.com/markhydar-code/BarkBrowser-Download';a.querySelector('svg')?.remove();a.lastChild.textContent=a.closest('nav')?'Get notified':'Get notified on GitHub'});const n=document.getElementById('soonnote');if(n)n.hidden=false};
+fetch('https://api.github.com/repos/markhydar-code/BarkBrowser-Download/releases/latest').then(r=>{if(r.status===404)soon()}).catch(()=>{});
+const scores=[['Strict',100,'Every protection on. A few sites may need a switch turned off.',1],['Balanced',97,'Strong protection that keeps nearly every site working.',0],['Compatible',88,'Fewer protections, for sites that break.',0]];
+document.getElementById('scores').innerHTML=scores.map(([n,v,d,t])=>`<div class="score${t?' top':''}"><b>${n}</b><i><u style="width:${v??0}%"></u></i><em>${v??'–'}</em><span>${d}</span></div>`).join('');
+const tests=[['Wipe on exit','cookies, storage, cache, ETag and favicon supercookies'],['Cookies','spoofed cookie prefixes and third-party cookies'],['Leaks','WebRTC, IPv6 and DNS leaks, history sniffing'],['Tracking','tracker requests and TLS fingerprint'],['Fingerprinting','canvas, audio, fonts, WebGPU and voices'],['Forms and payments','autofill and saved card data']];
+document.getElementById('tests').innerHTML=tests.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('');
+const faqs=[["Does BarkBrowser collect anything about me?", "No. There is no account, no analytics and no server to send anything to. Read the <a href=\"privacy.html\">privacy policy</a> for exactly what the app and this website do."], ["What are the keyboard shortcuts?", "<b>Panic</b> (close and wipe): press Esc three times, or ⌃⌘Esc or ⇧⌘L. <b>Unlock App Lock</b>: ⌃⌘U. <b>New video picker tab</b>: ⌥⌘T. <b>Multiview player-only full screen</b>: ⇧⌘F. <b>Find in page</b>: ⌘F. <b>Zoom</b>: ⌘= in, ⌘− out, ⌘0 actual size. <b>Previous / next video</b>: ⇧P / ⇧N."], ["Is BarkBrowser free?", "Yes."], ["Can I watch on my TV?", "Yes. Click the TV button in the player, or choose Video → Cast to TV…, and pick an Apple TV, an AirPlay TV or a Chromecast. On macOS 14.4 or later, Show on TV sends a whole page, video picker or Multiview. The step to the TV is on your home network and isn't encrypted, and copy-protected video shows black."], ["Which Macs does it run on?", "Any Mac with macOS 14 (Sonoma) or later, Apple silicon or Intel."], ["Does it really keep nothing?", "Cookies, history, cache and site storage live only in memory and are dropped when you quit. Downloads go to a temporary folder that is deleted on quit unless you choose <b>Save permanently</b>. Only your Settings, favorites and saved searches are kept."], ["How private is it, really?", "Test it. Open Settings \u2192 Privacy and run <a href=\"https://markhydar-code.github.io/PrivacyCheck/\">Privacy Check</a>. BarkBrowser scores 100 on Strict. Run the same test in your current browser to compare."], ["Will sites detect the ad blocker?", "Usually not. BarkBrowser gives pages harmless stand-ins for common ad scripts, so most pages that check for blockers keep working. No ads load and nothing is sent to ad servers."], ["Do I need a VPN?", "A VPN is optional. Without one, BarkBrowser still wipes everything on quit, blocks ads and trackers, and masks fingerprints, but sites can see your IP address and your provider can see which sites you visit. BarkBrowser can connect through NordVPN if you have it."], ["How do I uninstall it?", "Quit BarkBrowser, then drag it from Applications to the Trash. To also remove its settings, run <code>defaults delete app.barkbrowse.BarkBrowse</code> in Terminal."]],helps=[["Check for Updates finds nothing new", "If you installed BarkBrowser 0.1.15 or earlier, download the latest version from this page and install it once by hand. The download site moved to a new address, which older copies don't know about. If you had the older BarkBrowse app, delete it from Applications once BarkBrowser opens; your settings carry over. After that, updates arrive automatically again."], ["macOS says the app can't be opened", "BarkBrowser is signed and notarized by Apple, so it should open without a warning. If macOS still says it can't be opened, the download was probably damaged: delete it and download again. Always open BarkBrowser from the Applications folder, not from the disk image."], ["A page looks broken", "Click the shield in the address bar to turn blocking off for that site, then reload."], ["Pages won't load with the VPN on", "If Require VPN is on, pages wait for the VPN. Check the VPN light in the toolbar, or pick another server in Settings \u2192 VPN &amp; Network."]];
+const dl=([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`;
+document.getElementById('faqs').innerHTML=faqs.map(dl).join('');
+document.getElementById('helps').innerHTML=helps.map(dl).join('');
+(async()=>{const SHOW_FROM=100,fmt=n=>n.toLocaleString();const counts=[];let activity='';
+ try{const today=new Date().toISOString().slice(0,10);let c=null;try{c=localStorage.getItem('bb-visit-day')}catch(_){}
+  const action=c===today?'get':'hit';const r=await fetch(`https://abacus.jasoncameron.dev/${action}/markhydar-barkbrowse/visits`);
+  if(r.ok){const {value}=await r.json();if(value>=SHOW_FROM)counts.push(`${fmt(value)} visits`);if(action==='hit'){try{localStorage.setItem('bb-visit-day',today)}catch(_){}}}}catch(_){}
+ try{const r=await fetch('https://api.github.com/repos/markhydar-code/BarkBrowser-Download/releases?per_page=100');
+  if(r.ok){const rel=(await r.json()).filter(x=>!x.draft&&!x.prerelease);const total=rel.reduce((s,x)=>s+x.assets.reduce((a,y)=>a+y.download_count,0),0);
+   {const el=document.getElementById('dlcount');el.textContent='';const b=document.createElement('b');b.textContent=fmt(total);el.append(b,` download${total===1?'':'s'} so far`);el.hidden=false}
+   if(rel.length){const d=rel.map(x=>new Date(x.published_at)).sort((a,b)=>a-b);const days=Math.round((Date.now()-d[d.length-1])/864e5);
+    activity=`Actively maintained · updated ${new Intl.RelativeTimeFormat(undefined,{numeric:'auto'}).format(-days,'day')} · ${rel.length} release${rel.length===1?'':'s'} since ${d[0].toLocaleDateString(undefined,{month:'long',day:'numeric'})}`}}}catch(_){}
+ const line=counts.length?counts.join(' · '):activity;if(line){const el=document.getElementById('site-stats');el.textContent=line;el.hidden=false}})();
+(async()=>{try{const r=await fetch('https://api.github.com/repos/markhydar-code/BarkBrowser-Download/releases/latest');if(!r.ok)return;
+ const rel=await r.json();const dmg=(rel.assets||[]).find(a=>a.name==='BarkBrowser.dmg');
+ const date=new Date(rel.published_at).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+ document.getElementById('release-meta').textContent=`Version ${rel.tag_name.replace(/^v/,'')} · ${date}${dmg?` · ${(dmg.size/1048576).toFixed(1)} MB`:''} · macOS 14+ · Free`}catch(_){}})();
+}
+</script>
+</body>
+</html>
