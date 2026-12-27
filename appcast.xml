@@ -4,12 +4,12 @@
     <title>BarkBrowser</title>
     <link>https://markhydar-code.github.io/BarkBrowser-Launch/</link>
     <item>
-      <title>BarkBrowser 0.1.29</title>
-      <pubDate>Wed, 23 Dec 2026 22:32:57 +0000</pubDate>
-      <sparkle:version>177</sparkle:version>
-      <sparkle:shortVersionString>0.1.29</sparkle:shortVersionString>
+      <title>BarkBrowser 0.1.30</title>
+      <pubDate>Sun, 27 Dec 2026 20:16:50 +0000</pubDate>
+      <sparkle:version>182</sparkle:version>
+      <sparkle:shortVersionString>0.1.30</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-      <enclosure url="https://github.com/markhydar-code/BarkBrowser-Launch/releases/download/v0.1.29/BarkBrowser.dmg" sparkle:edSignature="x/OajRBOnCAGxys504bWBxPLo5RMLAl5IgkzHYIM6RJB/436mwC8QLSgl9AgACSn3BOX4LMQaJ+NaHWc7OvKDg==" length="17986262" type="application/octet-stream"/>
+      <enclosure url="https://github.com/markhydar-code/BarkBrowser-Launch/releases/download/v0.1.30/BarkBrowser.dmg" sparkle:edSignature="2alDl34P14D6x6A+iDYWR2ZW+MSN3iPZMLOYLroIR8pd+YJIBQQLwx28S5Cn76hdEpFonAT2dRztIrQO+ZMHAA==" length="17991157" type="application/octet-stream"/>
     </item>
   </channel>
 </rss>
