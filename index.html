@@ -399,7 +399,7 @@ const feats=[
  ['pin','You choose your location','Sites that ask where you are are refused by default. Or give them your VPN server\'s city or a place you pick, with a matching time zone, or your real location for sites you choose. Everything is decided per site in Settings → Location.'],
  ['vpn','A VPN for the browser only','Optional. Use your NordVPN account, or import a WireGuard file from Mullvad, Proton VPN and others, for BarkBrowser alone, with a kill switch. A toolbar pill always shows whether the VPN is on or off.'],
  ['paint','Make it yours','Settings &gt; Appearance has Light, Dark or System, 14 color themes or your own color, and pictures for the New Tab page, which now shows the BarkBrowser name. Add page colors that make sites easier to read, fonts, text sizes and larger buttons.'],
- ['mac','Feels like a Mac app','Find in page, Print, page zoom for every site or one site, vertical tabs, tab groups, tab previews, split screen, Reading mode and Screenshot, and Settings laid out like System Settings.']
+ ['mac','Feels like a Mac app','Find in page, Print, page zoom for every site or one site, vertical tabs, tab groups, tab previews, split screen, Reading mode and Screenshot, tips when you hover over an icon, and Settings laid out like System Settings.']
 ];
 document.getElementById('feats').innerHTML=feats.map(([i,t,d])=>`<div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
 
@@ -416,7 +416,7 @@ const pick=[
  ['tv','Cast to your TV','Send a video to an Apple TV, an AirPlay TV or a Chromecast, or put a whole page, picker or Multiview on the TV (macOS 14.4 or later). BarkBrowser passes the video itself, through its VPN, so the TV never gets the site\'s address. Copy-protected video can\'t be cast.'],
  ['cc','Theater Mode and captions','Press T for a wide player across the top of the page. Turn on the video\'s own captions or YouTube\'s, or open an .srt or .vtt file, in three sizes.'],
  ['search','YouTube in the picker','YouTube sits alongside your other sites, read privately like the rest. If YouTube refuses your VPN, an optional switch lets it alone go around the VPN.'],
- ['scope','Search Builder','Click the microscope for several terms at once, words that must be in the title, words to leave out, length and quality, minimum views and ratings, and sorting. Run it right away, or give it a name to keep it as a saved search, kept encrypted.'],
+ ['scope','Search Builder','Click the microscope for several terms at once, words that must be in the title, words to leave out, length and quality, minimum views and ratings, and sorting. Run it right away, or press Save and Search to keep it as a saved search, with a name if you like. Saved searches are kept encrypted.'],
  ['wand','Add any video site','The Add Custom Site wizard takes a site\'s address, finds its search, runs a test search and fills itself in. Each step is checked, with a hint when something doesn\'t work.']
 ];
 document.getElementById('pick').innerHTML=pick.map(([i,t,d])=>`<div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
