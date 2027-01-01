@@ -305,7 +305,7 @@ code{font-size:14px;background:var(--card);padding:1px 5px;border-radius:5px}
     <p class="intro">Stop opening a tab for every site. A video picker pulls several video and streaming sites into one page: type one search and BarkBrowser sends it to every site at once, then mixes the results into a single grid. Each site is read privately, with the same blocking, VPN and wipe-on-quit as your tabs.</p>
     <div class="flow" aria-hidden="true"><div class="srcs" id="srcs"></div><div class="arrow">→</div><div class="one"><strong>One grid</strong><span>Mixed results, newest first, each card marked with its site</span></div></div>
     <div class="feats" id="pick"></div>
-    <p class="keeps">Starts with three general sites built in: Dailymotion, the Internet Archive and YouTube. Add more with the <b>Import Sites</b> wizard, from our tested list or your own file, or add any video site with <b>Add Custom Site</b> and click <b>Test</b> to see how many videos it finds.</p>
+    <p class="keeps">Starts with three general sites built in: Dailymotion, the Internet Archive and YouTube. Add more with the <b>Import Sites</b> wizard, from our tested list or your own file, or add any video site with the <b>Add Custom Site</b> wizard: type its address and BarkBrowser finds its search and checks each step.</p>
     <div class="cta" style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn primary small" href="catalog/site-catalog.json" download="BarkBrowser-sites.json">Download the sites file</a><a class="btn ghost small" style="color:#f3ead8;border-color:rgba(243,234,216,.45)" href="catalog/site-catalog-adult.json" download="BarkBrowser-sites-18plus.json">Download the 18+ sites file</a></div>
     <p class="keeps">The sites file is our tested list of 14 general sites, rated G to R. To add it, open Settings &gt; Video Picker &gt; <b>Import Sites</b>, choose <b>I have a file</b> and pick the file, then tick the sites you want and click <b>Add Sites</b>. The 18+ file is for adults only: 11 tested sites rated XXX. Import it the same way, then turn on <b>Include 11 18+ (XXX) sites from this file</b> and confirm.</p>
   </div>
@@ -381,6 +381,9 @@ const ic={
  tv:'<rect x="3" y="6" width="34" height="22" rx="3" fill="var(--green)"/><path d="M16 12v10l9-5z" fill="var(--tan)"/><path d="M13 34h14" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>',
  key:'<circle cx="13" cy="20" r="9" fill="var(--green)"/><circle cx="13" cy="20" r="3" fill="var(--tan)"/><path d="M21 20h15M30 20v6M35 20v5" stroke="var(--tan)" stroke-width="4" stroke-linecap="round"/>',
  pin:'<path d="M20 36s-11-11-11-19a11 11 0 0 1 22 0c0 8-11 19-11 19z" fill="var(--green)"/><circle cx="20" cy="17" r="4" fill="var(--tan)"/>',
+ scope:'<circle cx="17" cy="15" r="10" fill="var(--green)"/><circle cx="17" cy="15" r="5" fill="var(--tan)"/><path d="M24 23l9 10" stroke="var(--tan)" stroke-width="5" stroke-linecap="round"/><path d="M6 36h22" stroke="var(--green)" stroke-width="4" stroke-linecap="round"/>',
+ wand:'<path d="M8 33 27 14" stroke="var(--green)" stroke-width="6" stroke-linecap="round"/><path d="M29 4v6M29 18v6M19 14h6M33 14h6" stroke="var(--tan)" stroke-width="3" stroke-linecap="round"/>',
+ bars:'<rect x="5" y="22" width="7" height="14" rx="2" fill="var(--green)"/><rect x="16" y="14" width="7" height="22" rx="2" fill="var(--tan)"/><rect x="27" y="6" width="7" height="30" rx="2" fill="var(--green)"/>',
  paint:'<path d="M20 4a16 16 0 1 0 0 32c3 0 4-2 3-4s0-4 3-4h4a6 6 0 0 0 6-6C36 11 29 4 20 4z" fill="var(--green)"/><circle cx="12" cy="17" r="3" fill="var(--tan)"/><circle cx="19" cy="11" r="3" fill="var(--tan)"/><circle cx="27" cy="13" r="3" fill="var(--tan)"/>',
  cc:'<rect x="3" y="8" width="34" height="24" rx="5" fill="var(--green)"/><path d="M8 22h11M8 27h7M22 27h10" stroke="var(--tan)" stroke-width="3" stroke-linecap="round"/>'
 };
@@ -403,15 +406,18 @@ document.getElementById('feats').innerHTML=feats.map(([i,t,d])=>`<div class="fea
 const srcs=[['Site A','search results'],['Site B','search results'],['Site C','home feed'],['Site D','home feed']];
 document.getElementById('srcs').innerHTML=srcs.map(([t,d])=>`<div>${t}<small>${d}</small></div>`).join('');
 const pick=[
- ['search','One search, every site','Type in the address bar and it goes to every site in the picker. Results come back mixed into one grid, and the Results pill brings you back exactly where you were.'],
+ ['search','One search, every site','Type in the address bar and it goes to every site in the picker. Results come back mixed into one grid, and the Results pill brings you back exactly where you were. All Sites shows or hides any site in the results without a new search.'],
  ['rate','Site catalog and ratings','Pick from a catalog of tested sites, each with a content rating and its logo. Filter by rating to build a family-friendly picker in a click.'],
- ['grid','Home feeds blended','Before you search, each site\'s front page is mixed into one feed. Or show the sites\' own pages side by side.'],
- ['play','Multiview','Watch up to 16 results together, with player-only full screen (⇧⌘F) and Previous and Next on every player.'],
- ['skip','Video ads skipped','Players are told the ad already ran, so videos start at once. An ad that still plays is muted and skipped for you.'],
+ ['grid','Home feeds blended, without end','Before you search, each site\'s front page is mixed into one feed. Scroll to the bottom and more videos from each site are added, for feeds and searches alike. Or show the sites\' own pages side by side.'],
+ ['bars','Views and ratings','Videos show their views and ratings where a site gives them. Set a minimum or sort by either, so the best-liked videos come first.'],
+ ['play','Multiview','Watch up to 16 results together, with player-only full screen (⇧⌘F) and Previous and Next on every player. Videos start by themselves, and a stuck one can be reloaded with a right-click while the others keep playing.'],
+ ['tabs','One video, whole window','Open a single video from the picker and it fills the BarkBrowser window. Press W or Esc to see the page again.'],
+ ['skip','Video ads skipped','Players are told the ad already ran, so videos start at once, with sound, even on sites that wait for a press on Play. An ad that still plays is muted and skipped, and a click on a video page can\'t turn your tab into an ad.'],
  ['tv','Cast to your TV','Send a video to an Apple TV, an AirPlay TV or a Chromecast, or put a whole page, picker or Multiview on the TV (macOS 14.4 or later). BarkBrowser passes the video itself, through its VPN, so the TV never gets the site\'s address. Copy-protected video can\'t be cast.'],
  ['cc','Theater Mode and captions','Press T for a wide player across the top of the page. Turn on the video\'s own captions or YouTube\'s, or open an .srt or .vtt file, in three sizes.'],
  ['search','YouTube in the picker','YouTube sits alongside your other sites, read privately like the rest. If YouTube refuses your VPN, an optional switch lets it alone go around the VPN.'],
- ['star','Saved searches','Save the current search from the menu, with length and quality filters, and see the exact query on the line under the box. Kept encrypted.']
+ ['scope','Search Builder','Click the microscope for several terms at once, words that must be in the title, words to leave out, length and quality, minimum views and ratings, and sorting. Run it right away, or give it a name to keep it as a saved search, kept encrypted.'],
+ ['wand','Add any video site','The Add Custom Site wizard takes a site\'s address, finds its search, runs a test search and fills itself in. Each step is checked, with a hint when something doesn\'t work.']
 ];
 document.getElementById('pick').innerHTML=pick.map(([i,t,d])=>`<div class="feat"><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
 
